@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hanako Casting — DLNA 投射引擎</title>
+  <title>DLNA Casting — 通用智能投射引擎</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
@@ -31,12 +31,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
 
+    /* ── Header ── */
     header {
       padding: 64px 0 48px;
       border-bottom: 1px solid var(--border);
@@ -72,11 +69,9 @@
       font-weight: 700;
       letter-spacing: -1.5px;
       line-height: 1.15;
-      color: var(--text);
       margin-bottom: 16px;
     }
-    h1 em {
-      font-style: normal;
+    h1 .accent {
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -90,6 +85,7 @@
       line-height: 1.7;
     }
 
+    /* ── Terminal ── */
     .terminal {
       background: var(--code-bg);
       border-radius: 12px;
@@ -139,8 +135,9 @@
     }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-    .scenario { padding: 56px 0; }
-    .scenario-label {
+    /* ── Sections ── */
+    .section { padding: 56px 0; }
+    .section-label {
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 1.5px;
@@ -148,24 +145,25 @@
       color: var(--accent);
       margin-bottom: 12px;
     }
-    .scenario h2 {
+    .section h2 {
       font-size: 1.9rem;
       font-weight: 700;
       letter-spacing: -0.8px;
       margin-bottom: 20px;
       line-height: 1.25;
     }
-    .scenario p {
+    .section > p {
       font-size: 1.05rem;
       color: var(--text-muted);
       max-width: 580px;
     }
 
+    /* ── Pain grid ── */
     .pain-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
-      margin: 32px 0;
+      margin-top: 32px;
     }
     .pain {
       background: var(--surface);
@@ -191,19 +189,14 @@
     }
     .pain strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 13px; }
 
-    .divider { height: 1px; background: var(--border); margin: 0; }
+    .divider { height: 1px; background: var(--border); }
 
-    .abilities { padding: 56px 0; }
-    .abilities h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.6px;
-      margin-bottom: 28px;
-    }
+    /* ── Ability list ── */
     .ability-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      margin-top: 28px;
     }
     .ability {
       display: flex;
@@ -215,10 +208,7 @@
       border-radius: 10px;
       transition: border-color 0.2s, transform 0.2s;
     }
-    .ability:hover {
-      border-color: var(--accent-light);
-      transform: translateX(4px);
-    }
+    .ability:hover { border-color: var(--accent-light); transform: translateX(4px); }
     .ability-icon {
       width: 40px; height: 40px;
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
@@ -243,14 +233,14 @@
       white-space: nowrap;
     }
 
+    /* ── How ── */
     .how {
-      padding: 56px 0;
       background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
-    .how h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.6px; margin-bottom: 12px; }
-    .how > p { font-size: 15px; color: var(--text-muted); margin-bottom: 32px; }
+    .how > .container > p { font-size: 15px; color: var(--text-muted); margin-bottom: 32px; }
+    .how-header { margin-bottom: 0; }
 
     .flow {
       display: flex;
@@ -280,9 +270,21 @@
     .flow-sublabel { font-size: 10px; color: var(--text-muted); text-align: center; }
     .flow-arrow { font-size: 20px; color: var(--border); flex-shrink: 0; padding: 0 8px; }
 
-    .install { padding: 48px 0; }
-    .install h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.6px; margin-bottom: 16px; }
-    .install p { font-size: 15px; color: var(--text-muted); margin-bottom: 20px; }
+    .protocol-bar {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 2;
+    }
+    .protocol-bar span { color: var(--accent); }
+    .protocol-bar .success { color: var(--success); }
+    .protocol-bar .dim { color: var(--text-muted); }
+
+    /* ── Install ── */
     .install code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 14px;
@@ -292,29 +294,45 @@
       border-radius: 10px;
       display: block;
       line-height: 2.2;
+      margin-top: 16px;
     }
     .install code .c-gray { color: rgba(255,255,255,0.4); }
     .install code .c-blue { color: #a5b4fc; }
     .install code .c-green { color: var(--success); }
     .install code .c-yellow { color: #fbbf24; }
 
-    .devices { padding: 48px 0; border-top: 1px solid var(--border); }
-    .devices h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.6px; margin-bottom: 8px; }
-    .devices > p { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
-    .device-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .device-tag {
-      font-size: 13px;
-      font-weight: 500;
+    /* ── Compatibility ── */
+    .compat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .compat-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 100px;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .compat-item .name {
+      font-size: 13px;
+      font-weight: 600;
       color: var(--text);
+      margin-bottom: 2px;
+    }
+    .compat-item .desc {
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
-    .cta { padding: 64px 0; border-top: 1px solid var(--border); text-align: center; }
+    /* ── CTA ── */
+    .cta {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
     .cta h2 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.8px; margin-bottom: 12px; }
-    .cta p { font-size: 15px; color: var(--text-muted); margin-bottom: 28px; }
+    .cta > .container > p { font-size: 15px; color: var(--text-muted); margin-bottom: 28px; }
     .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn-primary {
       display: inline-flex;
@@ -347,12 +365,13 @@
     }
     .btn-secondary:hover { border-color: var(--accent); background: #eef2ff; }
 
+    /* ── Footer ── */
     footer { padding: 24px 0; border-top: 1px solid var(--border); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     footer p { font-size: 13px; color: var(--text-muted); }
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    .footer-badges { display: flex; gap: 8px; align-items: center; }
+    .footer-badges { display: flex; gap: 8px; }
     .footer-badge {
       font-size: 11px;
       font-weight: 600;
@@ -363,6 +382,7 @@
       color: var(--text-muted);
     }
 
+    /* ── Animations ── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
@@ -375,8 +395,8 @@
     .delay-2 { animation-delay: 0.2s; }
     .delay-3 { animation-delay: 0.3s; }
     .delay-4 { animation-delay: 0.4s; }
-    .delay-5 { animation-delay: 0.5s; }
 
+    /* ── Responsive ── */
     @media (max-width: 640px) {
       header { padding: 40px 0 32px; }
       .pain-grid { grid-template-columns: 1fr; }
@@ -385,17 +405,21 @@
       .flow-label { font-size: 10px; }
       .cta h2 { font-size: 1.5rem; }
       .footer-inner { flex-direction: column; text-align: center; }
+      .compat-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+<!-- ══════════════════════════════════════
+     Hero
+══════════════════════════════════════ -->
 <header>
   <div class="container">
-    <div class="badge animate">Hanako Skill · Open Source</div>
-    <h1 class="animate delay-1">Hanako <em>Casting</em></h1>
+    <div class="badge animate">Agent Skill · Universal</div>
+    <h1 class="animate delay-1"><span class="accent">DLNA Casting</span></h1>
     <p class="subtitle animate delay-2">
-      一条命令，把 Hanako 的输出投射到局域网内任何 DLNA 电视——小米、华为、三星、TCL，无需配置，即装即用。
+      任何 AI Agent（OpenClaw、CC、OpenHanako……）都可以调用的 DLNA 投射技能——把 Agent 的输出变成电视上的大字，无需 SDK，无需配置。
     </p>
 
     <div class="terminal animate delay-3">
@@ -403,7 +427,7 @@
         <div class="dot dot-r"></div>
         <div class="dot dot-y"></div>
         <div class="dot dot-g"></div>
-        <span class="terminal-title">hanako-casting</span>
+        <span class="terminal-title">cast.py — 发现并投射</span>
       </div>
       <div class="terminal-body">
         <div class="t-line">
@@ -438,16 +462,22 @@
   </div>
 </header>
 
-<section class="scenario">
+<!-- ══════════════════════════════════════
+     场景
+══════════════════════════════════════ -->
+<section class="section">
   <div class="container">
-    <p class="scenario-label animate">使用场景</p>
-    <h2 class="animate delay-1">Hanako 在旁边说话，<br>你想让全家都看见</h2>
+    <p class="section-label animate">使用场景</p>
+    <h2 class="animate delay-1">Agent 在处理任务，<br>你需要把结果投射到客厅大屏</h2>
     <p class="animate delay-2">
-      日程提醒、会议通知、天气播报、系统状态——一句话，电视大字显示。不需要打开任何 App，不需要拿遥控器操作。
+      日程提醒、会议通知、天气播报、文件预览——Agent 说完，直接电视显示。不需要手动操作，不需要切换 App。
     </p>
   </div>
 </section>
 
+<!-- ══════════════════════════════════════
+     痛点
+══════════════════════════════════════ -->
 <section style="padding: 0 0 48px">
   <div class="container">
     <div class="pain-grid">
@@ -468,8 +498,8 @@
       <div class="pain animate delay-3">
         <div class="pain-icon">😩</div>
         <div>
-          <strong>没有命令行接口</strong>
-          想把 AI 输出自动推送到电视？需要写一堆胶水代码，调用各家的 SDK
+          <strong>Agent 没有标准投射接口</strong>
+          各家 Agent 都是自己写胶水代码，接一堆厂商 SDK，维护成本极高
         </div>
       </div>
       <div class="pain animate delay-4">
@@ -485,7 +515,10 @@
 
 <div class="divider"></div>
 
-<section class="abilities">
+<!-- ══════════════════════════════════════
+     能力
+══════════════════════════════════════ -->
+<section class="section">
   <div class="container">
     <h2 class="animate">4 行命令，覆盖所有投射场景</h2>
     <div class="ability-list">
@@ -525,17 +558,21 @@
   </div>
 </section>
 
+<!-- ══════════════════════════════════════
+     原理
+══════════════════════════════════════ -->
 <section class="how">
-  <div class="container">
-    <h2 class="animate">零配置，零依赖（除 Pillow）</h2>
-    <p class="animate delay-1">整个投射链路全部用 Python 内置库实现，没有任何第三方 SDK</p>
+  <div class="container section">
+    <p class="section-label animate">技术原理</p>
+    <h2 class="animate delay-1 how-header">零 SDK，纯 Python 内置库实现</h2>
+    <p class="animate delay-2">整个链路不依赖任何第三方 SDK，只要目标设备支持 DLNA，就能用。</p>
 
     <div class="flow animate delay-2">
       <div class="flow-step">
-        <div class="flow-icon">🖥️</div>
+        <div class="flow-icon">🤖</div>
         <div>
-          <div class="flow-label">Hanako</div>
-          <div class="flow-sublabel">触发投射</div>
+          <div class="flow-label">Agent</div>
+          <div class="flow-sublabel">调用 cast.py</div>
         </div>
       </div>
       <div class="flow-arrow">→</div>
@@ -572,60 +609,110 @@
       </div>
     </div>
 
-    <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-size: 13px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; line-height: 2;" class="animate delay-3">
-      <span style="color: var(--accent)">SSDP M-SEARCH</span>
-      <span style="color: var(--text-muted)"> → </span>
-      UDP 239.255.255.250:1900
-      <span style="color: var(--text-muted)"> → </span>
-      <span style="color: var(--accent)">AVTransport SOAP</span>
-      <span style="color: var(--text-muted)"> → </span>
-      HTTP 拉取媒体
-      <span style="color: var(--text-muted)"> → </span>
-      <span style="color: var(--success)">TV 播放</span>
+    <div class="protocol-bar animate delay-3">
+      <span>SSDP M-SEARCH</span> <span class="dim">→</span>
+      UDP 239.255.255.250:1900 <span class="dim">→</span>
+      <span>AVTransport SOAP</span> <span class="dim">→</span>
+      HTTP 拉取媒体 <span class="dim">→</span>
+      <span class="success">TV 播放</span>
     </div>
   </div>
 </section>
 
-<section class="install">
+<!-- ══════════════════════════════════════
+     安装
+══════════════════════════════════════ -->
+<section class="section">
   <div class="container">
     <h2 class="animate">安装</h2>
-    <p class="animate delay-1">一行命令，30 秒上手</p>
+    <p class="animate delay-1">pip install 后，直接调用</p>
     <code class="animate delay-2">
-<span class="c-gray"># 1. 安装依赖</span>
+<span class="c-gray"># 安装依赖</span>
 pip3 install Pillow
 
-<span class="c-gray"># 2. 发现局域网电视</span>
+<span class="c-gray"># 发现局域网电视</span>
 <span class="c-blue">python3 cast.py discover</span>
 
-<span class="c-gray"># 3. 投射文字到电视</span>
+<span class="c-gray"># 投射文字</span>
 <span class="c-green">python3 cast.py show</span> <span class="c-yellow">"明天 9 点开会"</span>
     </code>
   </div>
 </section>
 
-<section class="devices">
+<!-- ══════════════════════════════════════
+     兼容性
+══════════════════════════════════════ -->
+<section class="section">
   <div class="container">
-    <h2 class="animate">支持所有主流 DLNA 电视</h2>
-    <p class="animate delay-1">只要电视支持 DLNA/UPnP，就开箱即用</p>
-    <div class="device-tags animate delay-2">
-      <span class="device-tag">✅ 小米 / Redmi / EA / ES</span>
-      <span class="device-tag">✅ 华为 / 荣耀</span>
-      <span class="device-tag">✅ 三星 Smart TV</span>
-      <span class="device-tag">✅ TCL / 雷鸟 / 乐华</span>
-      <span class="device-tag">✅ 海信 / Hisense</span>
-      <span class="device-tag">✅ 索尼 / Panasonic</span>
-      <span class="device-tag">✅ OPPO / realme 智能电视</span>
-      <span class="device-tag">✅ 创维 / 酷开</span>
+    <h2 class="animate">兼容所有主流 AI Agent 框架</h2>
+    <p class="animate delay-1">只要 Agent 支持调用外部脚本，就能用 DLNA Casting</p>
+
+    <div class="compat-grid">
+      <div class="compat-item animate delay-1">
+        <div class="name">OpenClaw</div>
+        <div class="desc">通过 gateway-bridge.js 桥接</div>
+      </div>
+      <div class="compat-item animate delay-1">
+        <div class="name">OpenHanako</div>
+        <div class="desc">直接调用 cast.py</div>
+      </div>
+      <div class="compat-item animate delay-2">
+        <div class="name">Claude Code / CC</div>
+        <div class="desc">Shell 工具调用</div>
+      </div>
+      <div class="compat-item animate delay-2">
+        <div class="name">Cursor / Windsurf</div>
+        <div class="desc">MCP 工具集成</div>
+      </div>
+      <div class="compat-item animate delay-3">
+        <div class="name">Custom Agent</div>
+        <div class="desc">任何支持 subprocess 的框架</div>
+      </div>
+      <div class="compat-item animate delay-3">
+        <div class="name">Home Assistant</div>
+        <div class="desc">Shell Command 集成</div>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 40px; font-size: 1.3rem;" class="animate delay-4">支持所有主流 DLNA 电视</h2>
+    <div class="compat-grid" style="margin-top: 12px;">
+      <div class="compat-item animate delay-4">
+        <div class="name">小米 / Redmi / EA / ES</div>
+      </div>
+      <div class="compat-item animate delay-4">
+        <div class="name">华为 / 荣耀</div>
+      </div>
+      <div class="compat-item animate delay-4">
+        <div class="name">三星 Smart TV</div>
+      </div>
+      <div class="compat-item animate delay-4">
+        <div class="name">TCL / 雷鸟 / 乐华</div>
+      </div>
+      <div class="compat-item animate delay-4">
+        <div class="name">海信 / Hisense</div>
+      </div>
+      <div class="compat-item animate delay-4">
+        <div class="name">索尼 / Panasonic</div>
+      </div>
+      <div class="compat-item animate delay-4">
+        <div class="name">创维 / 酷开</div>
+      </div>
+      <div class="compat-item animate delay-4">
+        <div class="name">任何支持 DLNA 的设备</div>
+      </div>
     </div>
   </div>
 </section>
 
 <div class="divider"></div>
 
+<!-- ══════════════════════════════════════
+     CTA
+══════════════════════════════════════ -->
 <section class="cta">
   <div class="container">
-    <h2 class="animate">把 Hanako 变成客厅的主角</h2>
-    <p class="animate delay-1">开源免费，无需注册账号，无需联网激活</p>
+    <h2 class="animate">给 Agent 一双"眼睛"，投射到任何大屏</h2>
+    <p class="animate delay-1">开源免费，零配置，开箱即用</p>
     <div class="cta-buttons animate delay-2">
       <a href="https://github.com/huanyu16/hanako-casting" class="btn-primary" target="_blank">
         <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -638,14 +725,18 @@ pip3 install Pillow
   </div>
 </section>
 
+<!-- ══════════════════════════════════════
+     Footer
+══════════════════════════════════════ -->
 <footer>
   <div class="container">
     <div class="footer-inner">
-      <p>Hanako Casting · MIT License · Built with pure Python</p>
+      <p>DLNA Casting · MIT License · Pure Python</p>
       <div class="footer-badges">
         <span class="footer-badge">Python 3.7+</span>
         <span class="footer-badge">DLNA/UPnP</span>
         <span class="footer-badge">Zero SDK</span>
+        <span class="footer-badge">Agent Agnostic</span>
       </div>
     </div>
   </div>
